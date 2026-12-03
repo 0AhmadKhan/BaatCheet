@@ -10,14 +10,17 @@ const options = {
 
 const createDataChannelButton = document.getElementById("createDataChannelButton");
 const createOfferButton = document.getElementById("createOfferButton");
+const setLocalDescriptionButton = document.getElementById("setLocalDescriptionButton");
 
 createDataChannelButton.disabled = false;
 createOfferButton.disabled = true;
+setLocalDescriptionButton.disabled = true;
 
 const pc = new RTCPeerConnection(config);
 
 let channel;
 let offer;
+let localDescription;
 
 function makeDataChannel(ev) {
     console.log(ev);
@@ -34,7 +37,7 @@ function makeDataChannel(ev) {
 
 createDataChannelButton.addEventListener("click", makeDataChannel);
 
-async function makeOffer(ev)  {
+async function makeOffer(ev) {
     console.log(ev);
     try {
         offer = await pc.createOffer();
@@ -43,8 +46,27 @@ async function makeOffer(ev)  {
         return;
     }
     console.log(offer);
-    createDataChannelButton.disabled = true;
     createOfferButton.disabled = true;
+    setLocalDescriptionButton.disabled = false;
 };
 
 createOfferButton.addEventListener("click", makeOffer);
+
+async function makeLocalDescription(ev) {
+    console.log(ev);
+    try {
+        await pc.setLocalDescription(offer);
+    } catch (e) {
+        console.error(e);
+        return;
+    }
+    const ld = pc.localDescription;
+    if (ld) {
+        console.log(`Local session: type='${ld.type}'; sdp description='${ld.sdp}'`);
+    } else {
+        console.log("No local session yet.");
+    }
+    setLocalDescriptionButton.disabled = true;
+};
+
+setLocalDescriptionButton.addEventListener("click", makeLocalDescription);
