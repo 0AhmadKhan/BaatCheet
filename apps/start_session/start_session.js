@@ -8,10 +8,43 @@ const options = {
     id: 1,
 }
 
+const createDataChannelButton = document.getElementById("createDataChannelButton");
+const createOfferButton = document.getElementById("createOfferButton");
+
+createDataChannelButton.disabled = false;
+createOfferButton.disabled = true;
+
 const pc = new RTCPeerConnection(config);
 
-const channel = pc.createDataChannel("data channel", options);
+let channel;
+let offer;
 
-const offer = await pc.createOffer();
+function makeDataChannel(ev) {
+    console.log(ev);
+    try {
+        channel = pc.createDataChannel("data channel", options);
+    } catch (e) {
+        console.error(e);
+        return;
+    }
+    console.log(channel);
+    createDataChannelButton.disabled = true;
+    createOfferButton.disabled = false;
+};
 
-console.log(offer);
+createDataChannelButton.addEventListener("click", makeDataChannel);
+
+async function makeOffer(ev)  {
+    console.log(ev);
+    try {
+        offer = await pc.createOffer();
+    } catch (e) {
+        console.error(e);
+        return;
+    }
+    console.log(offer);
+    createDataChannelButton.disabled = true;
+    createOfferButton.disabled = true;
+};
+
+createOfferButton.addEventListener("click", makeOffer);
