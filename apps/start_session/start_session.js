@@ -79,3 +79,16 @@ pc.addEventListener("icecandidate", (ev) => {
         console.log(ev.candidate);
     }
 });
+
+pc.addEventListener("icecandidate", (ev) => {
+    if (ev.candidate !== null && ev.candidate.type === "srflx") {
+        console.log("This is the server reflixive candidate:", ev.candidate);
+    }
+});
+
+pc.addEventListener("icecandidate", (ev) => {
+    if (ev.candidate !== null && ev.candidate.type === "srflx") {
+        console.log("This is the server reflixive candidate's address:", ev.candidate.address);
+        console.log("This is the server reflixive candidate's port:", ev.candidate.port);
+    }
+});
