@@ -7,10 +7,15 @@ const options = {
     negotiated: false,
     id: 1,
 }
- // Button ids here:
+// HTML element ids here:
+// Buttons:
 const createDataChannelButton = document.getElementById("createDataChannelButton");
 const createOfferButton = document.getElementById("createOfferButton");
 const setLocalDescriptionButton = document.getElementById("setLocalDescriptionButton");
+const pasteLocalDescriptionButton = document.getElementById("pasteLocalDescriptionButton");
+// Text boxes:
+const localTextBox = document.getElementById("LocalSDP");
+const remoteTextBox = document.getElementById("RemoteSDP");
 
 createDataChannelButton.disabled = false;
 createOfferButton.disabled = true;
@@ -117,3 +122,11 @@ pc.addEventListener("icegatheringstatechange", (ev) =>{
         console.log(pc.localDescription);
     }
 });
+
+// Stringify the local description and paste it into the local SDP box
+function pasteLocalDescription(ev){
+    const localSDP = JSON.stringify(pc.localDescription);
+    localTextBox.value = localSDP;
+};
+
+pasteLocalDescriptionButton.addEventListener("click", pasteLocalDescription);
