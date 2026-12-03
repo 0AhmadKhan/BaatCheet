@@ -20,7 +20,6 @@ const pc = new RTCPeerConnection(config);
 
 let channel;
 let offer;
-let localDescription;
 
 function makeDataChannel(ev) {
     console.log(ev);
@@ -70,3 +69,13 @@ async function makeLocalDescription(ev) {
 };
 
 setLocalDescriptionButton.addEventListener("click", makeLocalDescription);
+
+pc.addEventListener("icegatheringstatechange", (ev) =>{
+    console.log(pc.iceGatheringState)
+});
+
+pc.addEventListener("icecandidate", (ev) => {
+    if (ev.candidate !== null) {
+        console.log(ev.candidate);
+    }
+});
