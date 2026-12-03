@@ -7,7 +7,7 @@ const options = {
     negotiated: false,
     id: 1,
 }
-
+ // Button ids here:
 const createDataChannelButton = document.getElementById("createDataChannelButton");
 const createOfferButton = document.getElementById("createOfferButton");
 const setLocalDescriptionButton = document.getElementById("setLocalDescriptionButton");
@@ -16,11 +16,15 @@ createDataChannelButton.disabled = false;
 createOfferButton.disabled = true;
 setLocalDescriptionButton.disabled = true;
 
+// initialise the RTCPeerConnection object
 const pc = new RTCPeerConnection(config);
 
+// variables here:
 let channel;
 let offer;
 
+// Make a data channel object and log what it looks like,
+// used by the offer method to define SDP
 function makeDataChannel(ev) {
     console.log(ev);
     try {
@@ -36,6 +40,8 @@ function makeDataChannel(ev) {
 
 createDataChannelButton.addEventListener("click", makeDataChannel);
 
+// Make an Offer object which contains a type string and a
+// SDP string, and log what it looks like
 async function makeOffer(ev) {
     console.log(ev);
     try {
@@ -51,6 +57,9 @@ async function makeOffer(ev) {
 
 createOfferButton.addEventListener("click", makeOffer);
 
+// Set the offer as local description, this automatically starts
+// the ICE gathering process. Also log what the local description
+// looks like at this stage should be same as offer
 async function makeLocalDescription(ev) {
     console.log(ev);
     try {
@@ -70,6 +79,9 @@ async function makeLocalDescription(ev) {
 
 setLocalDescriptionButton.addEventListener("click", makeLocalDescription);
 
+// Log and view the ICE gathering process, which includes the 
+// ICE gathering state change from gathering to complete, 
+// along with the actual ICE candidates gathered
 pc.addEventListener("icegatheringstatechange", (ev) =>{
     console.log(pc.iceGatheringState)
 });
@@ -80,6 +92,8 @@ pc.addEventListener("icecandidate", (ev) => {
     }
 });
 
+// View ICE candidates and their parameter values if they meet 
+// certain criteria
 pc.addEventListener("icecandidate", (ev) => {
     if (ev.candidate !== null && ev.candidate.type === "srflx") {
         console.log("This is the server reflixive candidate:", ev.candidate);
@@ -90,5 +104,16 @@ pc.addEventListener("icecandidate", (ev) => {
     if (ev.candidate !== null && ev.candidate.type === "srflx") {
         console.log("This is the server reflixive candidate's address:", ev.candidate.address);
         console.log("This is the server reflixive candidate's port:", ev.candidate.port);
+    }
+});
+
+// The automatic process of ICE gathering that starter with setting
+// local description, also modifies the local description and adds the
+// ICE candidates to it, log and see what it looks like now compared
+// to original offer
+pc.addEventListener("icegatheringstatechange", (ev) =>{
+    if (pc.iceGatheringState === "complete") {
+        console.log(offer);
+        console.log(pc.localDescription);
     }
 });
