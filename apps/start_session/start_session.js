@@ -13,6 +13,8 @@ const createDataChannelButton = document.getElementById("createDataChannelButton
 const createOfferButton = document.getElementById("createOfferButton");
 const setLocalDescriptionButton = document.getElementById("setLocalDescriptionButton");
 const pasteLocalDescriptionButton = document.getElementById("pasteLocalDescriptionButton");
+const copyRemoteDescriptionButton = document.getElementById("copyRemoteDescriptionButton");
+const setRemoteDescriptionButton = document.getElementById("setRemoteDescriptionButton");
 // Text boxes:
 const localTextBox = document.getElementById("LocalSDP");
 const remoteTextBox = document.getElementById("RemoteSDP");
@@ -20,6 +22,7 @@ const remoteTextBox = document.getElementById("RemoteSDP");
 createDataChannelButton.disabled = false;
 createOfferButton.disabled = true;
 setLocalDescriptionButton.disabled = true;
+setRemoteDescriptionButton.disabled = true;
 
 // initialise the RTCPeerConnection object
 const pc = new RTCPeerConnection(config);
@@ -27,6 +30,7 @@ const pc = new RTCPeerConnection(config);
 // variables here:
 let channel;
 let offer;
+let remoteSDP;
 
 // Make a data channel object and log what it looks like,
 // used by the offer method to define SDP
@@ -130,3 +134,38 @@ function pasteLocalDescription(ev){
 };
 
 pasteLocalDescriptionButton.addEventListener("click", pasteLocalDescription);
+
+// Copy the local description and paste it into other peer's remote SDP
+// box then parse it to get javascript value
+function parseRemoteDescription(ev){
+    try {
+        remoteSDP = JSON.parse(remoteTextBox.value);
+    } catch (e) {
+        console.error(e);
+        return;
+    }
+    console.log(remoteSDP);
+    setRemoteDescriptionButton.disabled = false;    
+}; 
+
+copyRemoteDescriptionButton.addEventListener("click", parseRemoteDescription);
+
+// Set the remote SDP as remote description. Also log what the remote description
+// looks like at this stage.
+async function makeRemoteDescription(ev) {
+    try {
+        await pc.setRemoteDescription(remoteSDP);
+    } catch (e) {
+        console.error(e);
+        return;
+    }
+    const rd = pc.remoteDescription;
+    if (rd) {
+        console.log(`Remote session: type='${rd.type}'; sdp description='${rd.sdp}'`);
+    } else {
+        console.log("No remote session yet.");
+    }
+    setRemoteDescriptionButton.disabled = true;
+};
+
+setRemoteDescriptionButton.addEventListener("click", makeRemoteDescription);
