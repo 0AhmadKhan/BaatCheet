@@ -75,11 +75,22 @@ createOfferButton.addEventListener("click", makeOffer);
 // looks like at this stage should be same as offer
 async function makeLocalDescription(ev) {
     console.log(ev);
-    try {
-        await pc.setLocalDescription(offer);
-    } catch (e) {
-        console.error(e);
-        return;
+    if (pc.signalingState === "stable") {
+        try {
+            await pc.setLocalDescription(offer);
+        } catch (e) {
+            console.error(e);
+            return;
+        }
+    } else if (pc.signalingState === "have-remote-offer") {
+        try {
+            await pc.setLocalDescription(answer);
+        } catch (e) {
+            console.error(e);
+            return;
+        }
+    } else {
+        throw new Error(`Unexpected Signaling State:, ${pc.signalingState}`);
     }
     const ld = pc.localDescription;
     if (ld) {
@@ -186,6 +197,7 @@ async function makeAnswer(ev) {
     }
     console.log(answer);
     createAnswerButton.disabled = true;
+    setLocalDescriptionButton.disabled = false;
 };
 
 createAnswerButton.addEventListener("click", makeAnswer);
