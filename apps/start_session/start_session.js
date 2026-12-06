@@ -15,6 +15,8 @@ const setLocalDescriptionButton = document.getElementById("setLocalDescriptionBu
 const pasteLocalDescriptionButton = document.getElementById("pasteLocalDescriptionButton");
 const copyRemoteDescriptionButton = document.getElementById("copyRemoteDescriptionButton");
 const setRemoteDescriptionButton = document.getElementById("setRemoteDescriptionButton");
+const createAnswerButton = document.getElementById("createAnswerButton");
+
 // Text boxes:
 const localTextBox = document.getElementById("LocalSDP");
 const remoteTextBox = document.getElementById("RemoteSDP");
@@ -23,6 +25,7 @@ createDataChannelButton.disabled = false;
 createOfferButton.disabled = true;
 setLocalDescriptionButton.disabled = true;
 setRemoteDescriptionButton.disabled = true;
+createAnswerButton.disabled = true;
 
 // initialise the RTCPeerConnection object
 const pc = new RTCPeerConnection(config);
@@ -31,6 +34,7 @@ const pc = new RTCPeerConnection(config);
 let channel;
 let offer;
 let remoteSDP;
+let answer;
 
 // Make a data channel object and log what it looks like,
 // used by the offer method to define SDP
@@ -166,6 +170,22 @@ async function makeRemoteDescription(ev) {
         console.log("No remote session yet.");
     }
     setRemoteDescriptionButton.disabled = true;
+    createAnswerButton.disabled = false;
 };
 
 setRemoteDescriptionButton.addEventListener("click", makeRemoteDescription);
+
+// Make an Answer object which contains a type string and a
+// SDP string, and log what it looks like
+async function makeAnswer(ev) {
+    try {
+        answer = await pc.createAnswer();
+    } catch (e) {
+        console.error(e);
+        return;
+    }
+    console.log(answer);
+    createAnswerButton.disabled = true;
+};
+
+createAnswerButton.addEventListener("click", makeAnswer);
