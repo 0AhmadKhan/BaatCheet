@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    <title>Start Session</title>
+    <style>
+            html {
+                color-scheme: light dark;
+                background: light-dark(#eeeeee,#222)
+            }
+    </style>
+    <script type="module" src="start_session.js"></script>
+</head>
+<body>
+    <h1>Start Session</h1>
+    <p>
+        <a href="../../index.html">Home</a>
+    </p>
+    <p>
+        <button id="createDataChannelButton" name="createDataChannelButton" class="buttonleft">
+            Create Data Channel 
+        </button>
+    </p>
+    <p>
+        <button id="createOfferButton" name="createOfferButton" class="buttonleft">
+            Create Offer 
+        </button>
+    </p>
+    <p>
+        <button id="setLocalDescriptionButton" name="setLocalDescriptionButton" class="buttonleft">
+            Set Local Description 
+        </button>
+    </p>
+    <p>
+        <button id="pasteLocalDescriptionButton" name="pasteLocalDescriptionButton" class="buttonleft">
+            Paste Local Description 
+        </button>
+    </p>
+    <p>
+        <textarea id = "LocalSDP"  rows="25" cols="50" placeholder="Local SDP goes here"></textarea>
+        <textarea id = "RemoteSDP" rows="25" cols="50" placeholder="Remote SDP goes here"></textarea>
+    </p>
+    <p>
+        <button id="copyRemoteDescriptionButton" name="copyRemoteDescriptionButton" class="buttonleft">
+            Copy Remote Description 
+        </button>
+    </p>
+    <p>
+        <button id="setRemoteDescriptionButton" name="setRemoteDescriptionButton" class="buttonleft">
+            Set Remote Description 
+        </button>
+    </p>
+    <p>
+        <button id="createAnswerButton" name="createAnswerButton" class="buttonleft">
+            Create Answer 
+        </button>
+    </p>
+    
+</body>
+
+</html>
