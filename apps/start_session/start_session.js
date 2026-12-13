@@ -144,7 +144,12 @@ pc.addEventListener("icegatheringstatechange", (ev) =>{
 
 // Stringify the local description and paste it into the local SDP box
 function pasteLocalDescription(ev){
-    const localSDP = JSON.stringify(pc.localDescription);
+    const localSDP = JSON.stringify(pc.localDescription, function(key, value) {
+        if (key == "sdp") {
+            return value.replace(/^a=candidate:.*\btyp host\b.*\r\n/gm, "")
+        }
+        return value;
+    });
     localTextBox.value = localSDP;
 };
 
