@@ -1,4 +1,5 @@
 const startsessionButton = document.getElementById("startsessionButton");
+const appcontentDiv = document.getElementById("app-content");
 
 // Fetch the html for Start Session App
 async function fetchHTML(ev) {
@@ -9,7 +10,8 @@ async function fetchHTML(ev) {
         if (response.ok === true) {
             console.log("Response is ok!");
             const extractedHTML = await response.text();
-            console.log(extractedHTML);        
+            console.log(extractedHTML);
+            appcontentDiv.innerHTML = extractedHTML;
         } else {
             console.log("Response is NOT ok!!");
         }
