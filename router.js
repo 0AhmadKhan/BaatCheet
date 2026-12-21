@@ -1,11 +1,14 @@
 const startsessionButton = document.getElementById("startsessionButton");
+const chatButton = document.getElementById("chatButton");
+const filetransferButton = document.getElementById("filetransferButton");
+
 const appcontentDiv = document.getElementById("app-content");
 
-// Fetch the html for Start Session App
-async function fetchHTML(ev) {
+// Fetch the html for any App
+async function fetchHTML(ev, url) {
     console.log(ev);
     try {
-        const response = await fetch("apps/start_session/index.html");
+        const response = await fetch(url);
         console.log(response);
         if (response.ok === true) {
             console.log("Response is ok!");
@@ -21,4 +24,12 @@ async function fetchHTML(ev) {
     }
 };
 
-startsessionButton.addEventListener("click", fetchHTML);
+startsessionButton.addEventListener("click", (ev) => fetchHTML(
+    ev, "apps/start_session/index.html"
+));
+chatButton.addEventListener("click", (ev) => fetchHTML(
+    ev, "apps/chat/index.html"
+));
+filetransferButton.addEventListener("click", (ev) => fetchHTML(
+    ev, "apps/file_transfer/index.html"
+));
