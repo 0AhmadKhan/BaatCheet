@@ -36,7 +36,7 @@ startsessionButton.addEventListener("click", () => fetchApp(
     "./apps/start_session/index.html", "./apps/start_session/test.js"
 ));
 chatButton.addEventListener("click", () => fetchApp(
-    "./apps/chat/index.html"
+    "./apps/chat/index.html", "./apps/chat/chat.js"
 ));
 filetransferButton.addEventListener("click", () => fetchApp(
     "./apps/file_transfer/index.html"
