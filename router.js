@@ -6,7 +6,7 @@ const appcontentDiv = document.getElementById("app-content");
 
 let activeModule = null;
 
-// Fetch the html for any App
+// Fetch any App
 async function fetchApp(html_url, module_url) {
     try {
         const response = await fetch(html_url);
@@ -15,8 +15,8 @@ async function fetchApp(html_url, module_url) {
             if (activeModule !== null) {
                 if (typeof activeModule.cleanup === "function") {
                     activeModule.cleanup();
-                    activeModule = null;    
-                } 
+                }
+                activeModule = null;  
             }
             appcontentDiv.innerHTML = extractedHTML;
             if (module_url !== undefined) {
