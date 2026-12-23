@@ -4,21 +4,24 @@ const filetransferButton = document.getElementById("filetransferButton");
 
 const appcontentDiv = document.getElementById("app-content");
 
+let activeModule = null;
+
 // Fetch the html for any App
-async function fetchApp(ev, html_url, module_url) {
-    console.log(ev);
+async function fetchApp(html_url, module_url) {
     try {
         const response = await fetch(html_url);
-        console.log(response);
         if (response.ok === true) {
-            console.log("Response is ok!");
             const extractedHTML = await response.text();
-            console.log(extractedHTML);
+            if (activeModule !== null) {
+                if (typeof activeModule.cleanup === "function") {
+                    activeModule.cleanup();
+                    activeModule = null;    
+                } 
+            }
             appcontentDiv.innerHTML = extractedHTML;
             if (module_url !== undefined) {
-                const importedModule = await import(module_url);
-                console.log(importedModule);
-                importedModule.init();
+                activeModule = await import(module_url);
+                activeModule.init();
             }
         } else {
             console.log("Response is NOT ok!!");
@@ -29,12 +32,12 @@ async function fetchApp(ev, html_url, module_url) {
     }
 };
 
-startsessionButton.addEventListener("click", (ev) => fetchApp(
-    ev, "./apps/start_session/index.html", "./apps/start_session/test.js"
+startsessionButton.addEventListener("click", () => fetchApp(
+    "./apps/start_session/index.html", "./apps/start_session/test.js"
 ));
-chatButton.addEventListener("click", (ev) => fetchApp(
-    ev, "./apps/chat/index.html"
+chatButton.addEventListener("click", () => fetchApp(
+    "./apps/chat/index.html"
 ));
-filetransferButton.addEventListener("click", (ev) => fetchApp(
-    ev, "./apps/file_transfer/index.html"
+filetransferButton.addEventListener("click", () => fetchApp(
+    "./apps/file_transfer/index.html"
 ));
