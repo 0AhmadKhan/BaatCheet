@@ -18,6 +18,7 @@ async function fetchApp(ev, html_url, module_url) {
             if (module_url !== undefined) {
                 const importedModule = await import(module_url);
                 console.log(importedModule);
+                importedModule.init();
             }
         } else {
             console.log("Response is NOT ok!!");
@@ -29,11 +30,11 @@ async function fetchApp(ev, html_url, module_url) {
 };
 
 startsessionButton.addEventListener("click", (ev) => fetchApp(
-    ev, "apps/start_session/index.html", "/apps/start_session/test.js"
+    ev, "./apps/start_session/index.html", "./apps/start_session/test.js"
 ));
 chatButton.addEventListener("click", (ev) => fetchApp(
-    ev, "apps/chat/index.html"
+    ev, "./apps/chat/index.html"
 ));
 filetransferButton.addEventListener("click", (ev) => fetchApp(
-    ev, "apps/file_transfer/index.html"
+    ev, "./apps/file_transfer/index.html"
 ));
